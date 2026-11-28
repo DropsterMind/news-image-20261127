@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draw the 27 November 2026 world-news image (1024x1024, deterministic).
 
-Layout: masthead, one hero story, then two rows of five cards.
+Layout: masthead, one hero story, then three rows of five cards
+(16 verified stories).
 Every story was verified to a primary source on 27 Nov 2026; see
 work/research-20261127.md. Plain PIL shapes only, no external images,
 no randomness, no timestamps inside the picture beyond the fixed date.
@@ -63,12 +64,12 @@ def card(d, x, y, w, h, scene, headline, fact, accent):
     d.rounded_rectangle([x, y, x + w, y + h], radius=10, fill=WHITE,
                         outline=CARD_LINE, width=1)
     # scene band
-    d.rounded_rectangle([x, y, x + w, y + 130], radius=10, fill=accent)
-    d.rectangle([x, y + 120, x + w, y + 130], fill=accent)
-    scene(d, x, y, w, 130)
-    ty = y + 142
-    ty = text_block(d, x + 10, ty, headline, font(SANS_B, 19), INK, w - 20, 24)
-    text_block(d, x + 10, ty + 4, fact, font(SANS, 15), MUTED, w - 20, 19)
+    d.rounded_rectangle([x, y, x + w, y + 104], radius=10, fill=accent)
+    d.rectangle([x, y + 94, x + w, y + 104], fill=accent)
+    scene(d, x, y, w, 104)
+    ty = y + 114
+    ty = text_block(d, x + 10, ty, headline, font(SANS_B, 16), INK, w - 20, 20)
+    text_block(d, x + 10, ty + 4, fact, font(SANS, 13), MUTED, w - 20, 17)
 
 
 # ---------------------------------------------------------------- scenes
@@ -140,7 +141,7 @@ def scene_korea(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(214, 232, 240))
     d.rectangle([x, y + 74, x + w, y + h], fill=(29, 94, 168))
     for i in range(3):
-        d.arc([x + 16 + i * 58, y + 100, x + 56 + i * 58, y + 116],
+        d.arc([x + 16 + i * 58, y + h - 28, x + 56 + i * 58, y + h - 12],
               0, 180, fill=(140, 190, 220), width=2)
     # border line
     d.line([x + w // 2, y + 10, x + w // 2, y + h - 8], fill=RED, width=3)
@@ -164,7 +165,7 @@ def scene_korea(d, x, y, w, h):
 def scene_australia(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(238, 226, 200))
     # courthouse
-    cx, cy = x + 40, y + 26
+    cx, cy = x + 40, y + 18
     d.polygon([(cx, cy + 18), (cx + 105, cy + 18), (cx + 52, cy - 8)],
               fill=(124, 45, 18))
     d.rectangle([cx + 6, cy + 18, cx + 99, cy + 26], fill=(150, 70, 30))
@@ -196,7 +197,7 @@ def scene_turkey(d, x, y, w, h):
                   fill=(22, 101, 52))
     # three stars (three parties)
     for sx in (x + 34, x + 88, x + 142):
-        d.ellipse([sx, y + 108, sx + 14, y + 122], fill=(212, 175, 55))
+        d.ellipse([sx, y + 88, sx + 14, y + 100], fill=(212, 175, 55))
 
 
 def scene_latvia(d, x, y, w, h):
@@ -240,7 +241,7 @@ def scene_serbia(d, x, y, w, h):
     d.line([cx, cy, cx, cy - 13], fill=INK, width=3)
     d.line([cx, cy, cx + 10, cy + 4], fill=INK, width=3)
     # empty chair
-    chx, chy = x + 62, y + 96
+    chx, chy = x + 62, y + 82
     d.rectangle([chx, chy, chx + 60, chy + 8], fill=(150, 70, 30))
     d.rectangle([chx + 6, chy + 8, chx + 12, chy + 26], fill=(120, 55, 20))
     d.rectangle([chx + 48, chy + 8, chx + 54, chy + 26], fill=(120, 55, 20))
@@ -278,7 +279,7 @@ def scene_asia_markets(d, x, y, w, h):
 def scene_duterte(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(240, 235, 220))
     # podium
-    px, py = x + 56, y + 52
+    px, py = x + 56, y + 44
     d.polygon([(px, py), (px + 72, py), (px + 62, py + 58),
                (px + 10, py + 58)], fill=(120, 72, 20))
     d.rectangle([px + 8, py + 58, px + 64, py + 66], fill=(90, 52, 14))
@@ -317,6 +318,102 @@ def scene_costa_rica(d, x, y, w, h):
     d.line([cx - 13, cy + 13, cx + 13, cy - 13], fill=RED, width=5)
 
 
+def scene_cloudone(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(15, 23, 42))
+    # cloud: three overlapping ellipses
+    d.ellipse([x + 28, y + 34, x + 92, y + 72], fill=(200, 210, 225))
+    d.ellipse([x + 58, y + 20, x + 122, y + 58], fill=(220, 228, 238))
+    d.ellipse([x + 96, y + 36, x + 156, y + 72], fill=(200, 210, 225))
+    d.rectangle([x + 28, y + 58, x + 156, y + 72], fill=(200, 210, 225))
+    # red warning triangle
+    tx, ty = x + 132, y + 78
+    d.polygon([(tx, ty), (tx + 34, ty), (tx + 17, ty - 24)],
+              fill=(220, 38, 38))
+    d.text((tx + 14, ty - 20), "!", font=font(SANS_B, 16), fill=WHITE)
+    # breach crack
+    d.line([(x + 40, y + 84), (x + 58, y + 76), (x + 72, y + 88),
+            (x + 90, y + 78)], fill=(220, 38, 38), width=3)
+
+
+def scene_drones(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(30, 41, 59))
+    for sx, sy in [(24, 18), (80, 12), (150, 22), (60, 88), (120, 92)]:
+        d.ellipse([x + sx, y + sy, x + sx + 2, y + sy + 2], fill=WHITE)
+    # three drones in formation
+    for dx, dy in [(x + 48, y + 34), (x + 96, y + 26), (x + 140, y + 40)]:
+        d.ellipse([dx - 9, dy - 5, dx + 9, dy + 5], fill=(220, 220, 220))
+        for px, py in [(-15, -8), (15, -8), (-15, 8), (15, 8)]:
+            d.line([dx, dy, dx + px, dy + py], fill=(160, 160, 160),
+                   width=2)
+            d.ellipse([dx + px - 6, dy + py - 2, dx + px + 6, dy + py + 2],
+                      fill=(200, 200, 200))
+    # explosion burst, lower left
+    ex, ey = x + 34, y + 86
+    for k in range(8):
+        ang = k * 3.14159 / 4
+        import math
+        ex2 = ex + int(16 * math.cos(ang))
+        ey2 = ey + int(16 * math.sin(ang))
+        d.line([ex, ey, ex2, ey2], fill=(245, 158, 11), width=3)
+    d.ellipse([ex - 7, ey - 7, ex + 7, ey + 7], fill=(220, 38, 38))
+
+
+def scene_spain(d, x, y, w, h):
+    # Spanish flag bands as the backdrop
+    d.rectangle([x, y, x + w, y + 26], fill=(170, 21, 27))
+    d.rectangle([x, y + 26, x + w, y + 78], fill=(241, 191, 0))
+    d.rectangle([x, y + 78, x + w, y + h], fill=(170, 21, 27))
+    # ballot box
+    bx, by = x + 56, y + 34
+    d.rectangle([bx, by, bx + 72, by + 52], fill=WHITE, outline=INK, width=2)
+    d.rectangle([bx + 22, by + 6, bx + 50, by + 12], fill=INK)
+    # ballot paper going in
+    d.polygon([(bx + 26, by - 16), (bx + 46, by - 16), (bx + 46, by + 8),
+               (bx + 26, by + 8)], fill=(255, 255, 255),
+              outline=(170, 21, 27))
+    d.line([bx + 30, by - 10, bx + 42, by - 10], fill=(170, 21, 27), width=2)
+    d.line([bx + 30, by - 4, bx + 42, by - 4], fill=(170, 21, 27), width=2)
+
+
+def scene_hunger(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(238, 220, 180))
+    # sun
+    d.ellipse([x + w - 52, y + 12, x + w - 20, y + 44], fill=(217, 119, 6))
+    # cracked earth lines
+    for x1, y1, x2, y2 in [(20, 60, 60, 74), (60, 74, 110, 66),
+                           (110, 66, 150, 80), (90, 88, 130, 96)]:
+        d.line([x + x1, y + y1, x + x2, y + y2], fill=(150, 110, 60),
+               width=2)
+    # empty bowl
+    bx, by = x + 56, y + 62
+    d.pieslice([bx, by, bx + 72, by + 34], 0, 180, fill=(120, 72, 20))
+    d.rectangle([bx, by, bx + 72, by + 4], fill=(150, 95, 30))
+    # wheat stalk
+    wx = x + 150
+    d.line([wx, y + 52, wx, y + 96], fill=(180, 140, 40), width=3)
+    for wy in (56, 68, 80):
+        d.ellipse([wx - 8, y + wy, wx + 8, y + wy + 10],
+                  fill=(200, 160, 50))
+
+
+def scene_forest(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(46, 125, 50))
+    # mowing stripes
+    for i in range(4):
+        d.rectangle([x, y + i * 26, x + w, y + i * 26 + 13],
+                    fill=(52, 138, 56) if i % 2 == 0 else (46, 125, 50))
+    # halfway line + centre circle
+    d.line([x, y + h // 2, x + w, y + h // 2], fill=WHITE, width=2)
+    d.ellipse([x + w // 2 - 18, y + h // 2 - 18, x + w // 2 + 18,
+               y + h // 2 + 18], outline=WHITE, width=2)
+    # goal, right side
+    d.rectangle([x + w - 26, y + 22, x + w - 8, y + 82], outline=WHITE,
+                width=3)
+    # ball
+    d.ellipse([x + 30, y + 66, x + 48, y + 84], fill=WHITE)
+    d.ellipse([x + 36, y + 72, x + 42, y + 78], fill=INK)
+
+
 CARDS = [
     (scene_taiwan, "China's Taiwan landing drills",
      "Satellite study: ships built an 800m bridge", (14, 116, 144)),
@@ -333,11 +430,21 @@ CARDS = [
     (scene_china_stocks, "China stocks surge on Beijing pledge",
      "Shanghai +3%, best session in two years", (185, 28, 28)),
     (scene_asia_markets, "Asian shares steady; dollar climbs",
-     "Nikkei +0.7%, Brent $96.14, third monthly gain", (15, 23, 42)),
+     "Nikkei +0.7%, Brent $96.14, dollar up", (15, 23, 42)),
     (scene_duterte, "Duterte: resignation out of question",
-     "VP defiant as impeachment trial proceeds", (120, 72, 20)),
+     "VP defiant as trial proceeds", (120, 72, 20)),
     (scene_costa_rica, "Costa Rica bars UN envoy at airport",
      "Albanese denied entry over 'terror alert'", (14, 116, 144)),
+    (scene_cloudone, "Hackers breach USAF Cloud One",
+     "Control plane reached; culprit unknown", (15, 23, 42)),
+    (scene_drones, "155 Russian drones hit Ukraine",
+     "One killed; NATO jets scrambled", (179, 38, 30)),
+    (scene_spain, "Spain ends election campaign",
+     "Final rallies Friday; vote Sunday", (185, 28, 28)),
+    (scene_hunger, "UN: hunger worsens in 16 hotspots",
+     "Famine risk in Sudan, South Sudan", (217, 119, 6)),
+    (scene_forest, "Forest stun Chelsea 3-2",
+     "Gibbs-White double; third straight loss", (46, 125, 50)),
 ]
 
 
@@ -346,40 +453,40 @@ def main():
     d = ImageDraw.Draw(img)
 
     # masthead
-    d.rectangle([0, 0, W, 64], fill=NAVY)
-    d.text((25, 12), "FRIDAY, 27 NOVEMBER 2026", font=font(SANS_B, 30),
+    d.rectangle([0, 0, W, 56], fill=NAVY)
+    d.text((25, 10), "FRIDAY, 27 NOVEMBER 2026", font=font(SANS_B, 28),
            fill=WHITE)
-    d.text((W - 25 - font(SANS, 18).getlength("THE DAY'S WORLD NEWS IN ONE IMAGE"),
-            24), "THE DAY'S WORLD NEWS IN ONE IMAGE",
-           font=font(SANS, 18), fill=(180, 200, 220))
+    d.text((W - 25 - font(SANS, 17).getlength("THE DAY'S WORLD NEWS IN ONE IMAGE"),
+            21), "THE DAY'S WORLD NEWS IN ONE IMAGE",
+           font=font(SANS, 17), fill=(180, 200, 220))
 
     # hero: New Zealand
-    hx, hy, hw, hh = 25, 76, W - 50, 316
+    hx, hy, hw, hh = 25, 66, W - 50, 240
     d.rounded_rectangle([hx, hy, hx + hw, hy + hh], radius=12, fill=WHITE,
                         outline=CARD_LINE, width=1)
     scene_nz(d, hx, hy, 400, hh)
     tx = hx + 424
-    text_block(d, tx, hy + 22, "Coalition falls one seat short",
-               font(SANS_B, 38), INK, hw - 448, 46)
-    text_block(d, tx, hy + 118,
+    text_block(d, tx, hy + 18, "Coalition falls one seat short",
+               font(SANS_B, 36), INK, hw - 448, 44)
+    text_block(d, tx, hy + 112,
                "Luxon's coalition wins 65 of 130 seats, one short of a "
                "majority. The centrist Opportunity Party now decides who "
                "governs New Zealand.",
-               font(SANS, 18), MUTED, hw - 448, 24)
-    d.text((tx, hy + 258), "WELLINGTON  •  FINAL COUNT",
+               font(SANS, 17), MUTED, hw - 448, 22)
+    d.text((tx, hy + 208), "WELLINGTON  •  FINAL COUNT",
            font=font(SANS_B, 15), fill=TEAL)
 
     # card rows
-    cw, ch, gap = 185, 288, 12
-    for row in range(2):
-        y = 404 + row * (ch + 12)
+    cw, ch, gap = 185, 216, 12
+    for row in range(3):
+        y = 316 + row * (ch + 12)
         for col in range(5):
             scene, headline, fact, accent = CARDS[row * 5 + col]
             card(d, 25 + col * (cw + gap), y, cw, ch, scene, headline,
                  fact, accent)
 
     # footer
-    d.text((25, 1002), "27 NOVEMBER 2026  •  ELEVEN VERIFIED STORIES",
+    d.text((25, 1000), "27 NOVEMBER 2026  •  SIXTEEN VERIFIED STORIES",
            font=font(SANS_B, 14), fill=MUTED)
     d.text((W - 25 - font(SANS, 14).getlength("make.fun — news-image-20261127"),
             1002), "make.fun — news-image-20261127",
